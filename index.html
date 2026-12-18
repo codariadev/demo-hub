@@ -57,6 +57,26 @@ footer{margin-top:88px;padding-top:26px;border-top:1px solid var(--line);color:v
 footer strong{color:var(--text);font-family:Georgia,serif}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.grid{grid-template-columns:1fr 1fr}.hero-visual img{height:auto}.marca{margin-bottom:40px}}
 @media(max-width:560px){.wrap{padding:28px 18px 56px}.grid{grid-template-columns:1fr}.hero-visual img{height:auto}.atalhos a{grid-template-columns:2.2rem 1fr}.atalhos span{display:none}.hero-acoes a{flex:1;text-align:center}h2{margin-top:56px}}
+
+.preview{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px solid rgba(244,241,234,.14);background:#081426;cursor:zoom-in;overflow:hidden;text-align:left;font:inherit}
+.card .preview img{width:100%;height:100%;object-fit:cover;object-position:top center;border:0;transition:transform .35s ease}
+.preview:hover img{transform:scale(1.02)}
+.preview:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.preview::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(to bottom,rgba(10,27,53,0),rgba(10,27,53,.72));pointer-events:none}
+.preview-hint{position:absolute;right:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:7px;background:rgba(8,20,38,.92);color:var(--mint);border:1px solid rgba(52,211,153,.55);border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:700;line-height:1}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal[hidden]{display:none}
+.modal-fundo{position:absolute;inset:0;background:rgba(4,11,24,.86)}
+.modal-painel{position:relative;display:flex;flex-direction:column;width:min(920px,94vw);max-height:92dvh;background:#081426;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.modal-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.modal-topo strong{font-family:Georgia,serif;font-weight:600;font-size:1.05rem}
+.modal-fechar{flex:none;background:transparent;color:var(--text);border:1px solid rgba(244,241,234,.35);border-radius:6px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.modal-fechar:hover{color:var(--mint);border-color:rgba(52,211,153,.55)}
+.modal-fechar:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.modal-rolagem{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal-rolagem img{display:block;width:100%;height:auto}
+body.modal-aberto{overflow:hidden}
+@media(max-width:560px){.modal{padding:0}.modal-painel{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}.preview{aspect-ratio:16/11}.modal-topo{padding:12px 14px}}
 </style>
 </head>
 <body><div class="wrap">
@@ -113,6 +133,14 @@ footer strong{color:var(--text);font-family:Georgia,serif}
 
 <footer><p><strong>CodariaDev</strong> · Lucas Eduardo Alves · Palhoça/SC</p><p>Quer ver com o nome do seu negócio? É só pedir a demonstração.</p></footer>
 </div>
+
+<div class="modal" id="modal-print" hidden>
+<div class="modal-fundo" data-fechar></div>
+<div class="modal-painel" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+<div class="modal-topo"><strong id="modal-titulo"></strong><button class="modal-fechar" type="button" data-fechar>Fechar ✕</button></div>
+<div class="modal-rolagem" id="modal-rolagem"><img id="modal-img" src="" alt=""></div>
+</div>
+</div>
 <script>
 const LINKS={
 saasDemo:"https://codariasaas.vercel.app/login",
@@ -141,6 +169,57 @@ LPS.forEach(function(lp){
 var url=LINKS[lp.chave];var card=document.createElement("article");card.className="card";
 card.innerHTML='<img src="'+lp.img+'" alt="Modelo real de página para '+lp.titulo+'"><div class="corpo"><span class="tag">Modelo por setor</span><h3>'+lp.titulo+"</h3><p>"+lp.texto+"</p>"+(url?'<a class="btn" href="'+url+'" target="_blank" rel="noopener">Abrir modelo</a>':'<a class="btn off">Modelo em preparação</a>')+"</div>";
 grid.appendChild(card);
+});
+
+var modal=document.getElementById("modal-print");
+var modalImg=document.getElementById("modal-img");
+var modalTitulo=document.getElementById("modal-titulo");
+var modalRolagem=document.getElementById("modal-rolagem");
+var ultimoFoco=null;
+function fecharModal(){
+modal.hidden=true;
+document.body.classList.remove("modal-aberto");
+modalImg.removeAttribute("src");
+if(ultimoFoco){ultimoFoco.focus()}
+}
+function abrirModal(img,titulo,origem){
+ultimoFoco=origem;
+modalTitulo.textContent=titulo;
+modalImg.src=img.src;
+modalImg.alt=img.alt;
+modal.hidden=false;
+document.body.classList.add("modal-aberto");
+modalRolagem.scrollTop=0;
+modal.querySelector(".modal-fechar").focus();
+}
+modal.querySelectorAll("[data-fechar]").forEach(function(el){el.addEventListener("click",fecharModal)});
+document.addEventListener("keydown",function(e){
+if(modal.hidden){return}
+if(e.key==="Escape"){fecharModal()}
+if(e.key==="Tab"){
+var focaveis=modal.querySelectorAll("button");
+var primeiro=focaveis[0];
+var ultimo=focaveis[focaveis.length-1];
+if(e.shiftKey&&document.activeElement===primeiro){e.preventDefault();ultimo.focus()}
+else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primeiro.focus()}
+}
+});
+document.querySelectorAll(".card img").forEach(function(img){
+var card=img.closest(".card");
+var tituloEl=card?card.querySelector("h3"):null;
+var titulo=tituloEl?tituloEl.textContent:img.alt;
+var botao=document.createElement("button");
+botao.type="button";
+botao.className="preview";
+botao.setAttribute("aria-haspopup","dialog");
+botao.setAttribute("aria-label","Ver print inteiro: "+titulo);
+img.parentNode.insertBefore(botao,img);
+botao.appendChild(img);
+var dica=document.createElement("span");
+dica.className="preview-hint";
+dica.textContent="⤢ Ver página inteira";
+botao.appendChild(dica);
+botao.addEventListener("click",function(){abrirModal(img,titulo,botao)});
 });
 </script>
 </body></html>
