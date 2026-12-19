@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Demonstrações CodariaDev</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23111111%27/%3E%3Ctext x=%2732%27 y=%2740%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%2718%27 font-weight=%27800%27 fill=%27%23B565D8%27%3E%26lt;C/-%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2240%20-112%20825%20825%22%3E%3Crect%20x%3D%2240%22%20y%3D%22-112%22%20width%3D%22825%22%20height%3D%22825%22%20fill%3D%22%23111111%22%2F%3E%3Cpolygon%20points%3D%2270%2C300%20285%2C105%20285%2C220%20185%2C300%20285%2C380%20285%2C495%22%20fill%3D%22%23F5F0E8%22%2F%3E%3Cpolygon%20points%3D%22440%2C110%20700%2C110%20810%2C220%20700%2C275%20640%2C205%20455%2C205%20455%2C395%20640%2C395%20700%2C325%20810%2C380%20700%2C490%20440%2C490%20360%2C410%20360%2C190%22%20fill%3D%22%23F5F0E8%22%2F%3E%3Cpolygon%20points%3D%22535%2C390%20645%2C220%20700%2C220%20590%2C390%22%20fill%3D%22%23B565D8%22%2F%3E%3Cpolygon%20points%3D%22735%2C272%20835%2C272%20810%2C322%20710%2C322%22%20fill%3D%22%23B565D8%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#111111">
 <style>
 :root{--preto:#111111;--painel:#161616;--off:#F5F0E8;--lilas:#B565D8;--muted:#B3A8BC;--linha:rgba(245,240,232,.16)}
@@ -17,7 +17,7 @@ body{background:var(--preto);color:var(--off);font-family:"Helvetica Neue",Helve
 .hero::before{content:"";position:absolute;top:196px;right:41.5%;width:1px;height:430px;background:var(--linha)}
 .hero::after{content:"+";position:absolute;top:210px;right:6px;color:var(--muted);font-size:1.1rem;font-weight:300}
 .marca{display:flex;align-items:center;gap:14px;margin-bottom:76px}
-.marca-mark{color:var(--lilas);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:1.5rem;letter-spacing:-.04em;line-height:1}
+.marca-mark{display:flex;align-items:center;flex:none;line-height:0}.marca-mark svg{display:block;width:auto;height:38px}
 .marca strong{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;display:block;line-height:1.1}
 .marca span{color:var(--muted);font-size:.86rem;display:block}
 .marca-linha{flex:1;height:1px;background:var(--linha);margin-left:56px;position:relative}
@@ -91,7 +91,7 @@ h2 span{order:2;margin-left:auto;color:var(--lilas);font-family:ui-monospace,SFM
 footer{margin-top:112px;padding:0 0 44px;color:var(--muted);font-size:.95rem}
 .footer-marca{display:flex;align-items:center;gap:26px;margin-bottom:36px}
 .footer-marca::before,.footer-marca::after{content:"";flex:1;height:1px;background:var(--linha)}
-.footer-marca .marca-mark{font-size:1.25rem}
+.footer-marca .marca-mark svg{height:26px}
 .footer-marca strong{color:var(--off);font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
 .footer-linhas{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
 footer a{color:var(--lilas);text-decoration:none;font-weight:700}
@@ -139,7 +139,7 @@ body.modal-aberto{overflow:hidden}
 </head>
 <body><div class="wrap">
 <header class="hero">
-<div class="marca"><div class="marca-mark">&lt;C/-</div><div><strong>CodariaDev</strong><span>Sistemas e sites para negócios locais</span></div><span class="marca-linha" aria-hidden="true"></span></div>
+<div class="marca"><div class="marca-mark"><svg viewBox="70 105 765 390" aria-hidden="true" focusable="false"><polygon points="70,300 285,105 285,220 185,300 285,380 285,495" fill="#F5F0E8"/><polygon points="440,110 700,110 810,220 700,275 640,205 455,205 455,395 640,395 700,325 810,380 700,490 440,490 360,410 360,190" fill="#F5F0E8"/><polygon points="535,390 645,220 700,220 590,390" fill="#B565D8"/><polygon points="735,272 835,272 810,322 710,322" fill="#B565D8"/></svg></div><div><strong>CodariaDev</strong><span>Sistemas e sites para negócios locais</span></div><span class="marca-linha" aria-hidden="true"></span></div>
 <div class="hero-grid">
 <div>
 <p class="kicker">Demonstrações reais</p>
@@ -192,7 +192,7 @@ body.modal-aberto{overflow:hidden}
 </div>
 <div class="produto-acoes"><a class="btn" data-link="ticketsDemo" target="_blank" rel="noopener">Abrir demonstração</a></div>
 
-<footer><div class="footer-marca"><span class="marca-mark">&lt;C/-</span><strong>codariadev</strong></div><div class="footer-linhas"><p><strong>CodariaDev</strong> · Lucas Eduardo Alves · Palhoça/SC · <a href="mailto:codariadev@protonmail.com">codariadev@protonmail.com</a> · <a href="https://codariadev.vercel.app" target="_blank" rel="noopener">Portfólio</a></p><p>Quer ver com o nome do seu negócio? É só pedir a demonstração.</p></div></footer>
+<footer><div class="footer-marca"><span class="marca-mark"><svg viewBox="70 105 765 390" aria-hidden="true" focusable="false"><polygon points="70,300 285,105 285,220 185,300 285,380 285,495" fill="#F5F0E8"/><polygon points="440,110 700,110 810,220 700,275 640,205 455,205 455,395 640,395 700,325 810,380 700,490 440,490 360,410 360,190" fill="#F5F0E8"/><polygon points="535,390 645,220 700,220 590,390" fill="#B565D8"/><polygon points="735,272 835,272 810,322 710,322" fill="#B565D8"/></svg></span><strong>codariadev</strong></div><div class="footer-linhas"><p><strong>CodariaDev</strong> · Lucas Eduardo Alves · Palhoça/SC · <a href="mailto:codariadev@protonmail.com">codariadev@protonmail.com</a> · <a href="https://codariadev.vercel.app" target="_blank" rel="noopener">Portfólio</a></p><p>Quer ver com o nome do seu negócio? É só pedir a demonstração.</p></div></footer>
 </div>
 
 <div class="modal" id="modal-print" hidden>
